@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Notification Clicker</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #111;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+.container {
+    border: 2px solid #19c37d;
+    background: #1b1b1b;
+    max-width: 800px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 26px;
+    font-weight: bold;
+}
+.header-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    background: #19c37d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: bold;
+    margin-right: 10px;
+}
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+.tag {
+    display: inline-block;
+    background: #2c2c2c;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 14px;
+    margin-left: 6px;
+}
+.buttons {
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+button {
+    padding: 8px 14px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 4px;
+    background: #19c37d;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+}
+button:disabled {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+ul {
+    margin-top: 6px;
+    padding-left: 20px;
+}
+p {
+    margin-top: 4px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-badge">4</div>
+        <div>Notification Clicker (Notification API)</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Web API</div>
+        <span class="tag">Notification</span>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Idea</div>
+        <p>When the user clicks a button, a notification pops up saying "Hello!".</p>
+        <div class="buttons">
+            <button id="enableBtn">Enable notifications</button>
+            <button id="sendBtn" disabled>Send notification</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Features</div>
+        <ul>
+            <li>"Enable notifications" button asks for permission.</li>
+            <li>"Send notification" button shows a notification.</li>
+            <li>Notification text: "Hey there!".</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title">What students learn</div>
+        <ul>
+            <li>Permissions.</li>
+            <li>Simple Notification constructor.</li>
+            <li>Very small code but a cool outcome.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+var enableBtn = document.getElementById("enableBtn");
+var sendBtn = document.getElementById("sendBtn");
+
+function checkSupport() {
+    if (!("Notification" in window)) {
+        enableBtn.disabled = true;
+        sendBtn.disabled = true;
+        enableBtn.textContent = "Notifications not supported";
+    }
+}
+
+enableBtn.addEventListener("click", function () {
+    if (!("Notification" in window)) {
+        return;
+    }
+    Notification.requestPermission().then(function (result) {
+        if (result === "granted") {
+            sendBtn.disabled = false;
+            enableBtn.textContent = "Notifications enabled";
+            enableBtn.disabled = true;
+        }
+    });
+});
+
+sendBtn.addEventListener("click", function () {
+    if (Notification.permission === "granted") {
+        new Notification("Hey there!");
+    }
+});
+
+checkSupport();
+</script>
+</body>
+</html>
